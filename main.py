@@ -14,9 +14,9 @@ def main():
     entry_path = os.path.join(output_dir, "entry.txt")
     with open(entry_path, "w", encoding="utf-8") as f:
         f.write(ENTRY_LINE + "\n")
-    # Guard: raise if ENTRY_LINE is not a single line of 1-140 characters
-    if not (1 <= len(ENTRY_LINE) <= 140):
-        raise ValueError(f"ENTRY_LINE must be 1-140 characters, got {len(ENTRY_LINE)}")
+    # Guard: raise if ENTRY_LINE is not a single line within the real limit range
+    if not (1 <= len(ENTRY_LINE) <= 120):
+        raise ValueError(f"ENTRY_LINE must be 1-120 characters, got {len(ENTRY_LINE)}")
     # Verify it's a single line (no embedded newlines)
     if "\n" in ENTRY_LINE:
         raise ValueError("ENTRY_LINE must not contain embedded newlines")
